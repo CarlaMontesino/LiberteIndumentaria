@@ -1,0 +1,60 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Blazer Oversize Camel",
+      "precio": 18500,
+      "categoria": "arriba",
+      "imagen": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80",
+      "stock": 5
+    },
+    {
+      "id": 2,
+      "nombre": "Crop Top Ribbed Crema",
+      "precio": 8900,
+      "categoria": "arriba",
+      "imagen": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+      "stock": 12
+    },
+    {
+      "id": 3,
+      "nombre": "Camisa Oversize Blanca",
+      "precio": 12500,
+      "categoria": "arriba",
+      "imagen": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",
+      "stock": 8
+    },
+    {
+      "id": 5,
+      "nombre": "Falda Mini Satinada Rosa",
+      "precio": 11200,
+      "categoria": "abajo",
+      "imagen": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=80",
+      "stock": 9
+    },
+    {
+      "id": 6,
+      "nombre": "Jean Mom Fit",
+      "precio": 19800,
+      "categoria": "abajo",
+      "imagen": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80",
+      "stock": 4
+    },
+    {
+      "id": 8,
+      "nombre": "Cinturón Trenzado Beige",
+      "precio": 5800,
+      "categoria": "otros",
+      "imagen": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=600&q=80",
+      "stock": 15
+    },
+    {
+      "id": 9,
+      "nombre": "Polera lanilla",
+      "precio": 15000,
+      "categoria": "arriba",
+      "imagen": "img/default.jpg",
+      "stock": 10
+    }
+  ]
+}
