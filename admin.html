@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Libertè</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ─── PANTALLA DE LOGIN ───────────────────── -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo">Libert<span>è</span>ne</div>
+      <p class="login-subtitle">Panel de Administración</p>
+      <div class="login-form">
+        <input
+          type="password"
+          id="password-input"
+          class="login-input"
+          placeholder="Contraseña"
+          autocomplete="current-password"
+        />
+        <p class="login-error" id="login-error"></p>
+        <button class="login-btn" id="login-btn">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── APP DE ADMIN (oculta hasta login) ───── -->
+  <div id="admin-app" style="display:none;">
+
+    <!-- Sidebar de navegación -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">Libert<span>è</span></div>
+      <div class="sidebar-label">Menú</div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-section="dashboard">
+          <!-- Ícono grid -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          Resumen
+        </button>
+        <button class="sidebar-link" data-section="nuevo">
+          <!-- Ícono + -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Nuevo Producto
+        </button>
+        <button class="sidebar-link" data-section="productos">
+          <!-- Ícono lista -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Mis Productos
+        </button>
+        <button class="sidebar-link" onclick="window.open('index.html','_blank')">
+          <!-- Ícono tienda -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Ver tienda ↗
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="admin-page-title" id="page-title">Resumen</h1>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- ── SECCIÓN: Dashboard ── -->
+        <section id="section-dashboard">
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <p class="stat-label">Total productos</p>
+              <p class="stat-value" id="stat-total">—</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Con stock</p>
+              <p class="stat-value" id="stat-stock">—</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Sin stock</p>
+              <p class="stat-value" id="stat-agotado">—</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Categorías</p>
+              <p class="stat-value" id="stat-cats">—</p>
+            </div>
+          </div>
+
+          <!-- Mini tabla de los últimos 5 productos -->
+          <div class="table-panel">
+            <div class="table-header">
+              <span class="table-title">Últimos productos</span>
+              <button class="btn-secondary" onclick="cambiarSeccion('nuevo')">+ Agregar producto</button>
+            </div>
+            <div id="mini-table-container"></div>
+          </div>
+        </section>
+
+        <!-- ── SECCIÓN: Nuevo / Editar Producto ── -->
+        <section id="section-nuevo" style="display:none;">
+          <div class="form-panel">
+            <div class="form-panel-title">
+              <span id="form-titulo">Nuevo Producto</span>
+              <button class="btn-secondary" id="btn-cancelar-edicion" style="display:none;" onclick="cancelarEdicion()">Cancelar edición</button>
+            </div>
+
+            <form class="product-form" id="product-form" novalidate>
+              <!-- Campo ID oculto para edición -->
+              <input type="hidden" id="field-id" value="" />
+
+              <div class="form-group">
+                <label class="form-label" for="field-nombre">Nombre *</label>
+                <input type="text" id="field-nombre" class="form-input" placeholder="Ej: Blazer Oversize Camel" maxlength="80" />
+                <span class="form-error" id="err-nombre"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="field-precio">Precio (ARS) *</label>
+                <input type="number" id="field-precio" class="form-input" placeholder="Ej: 15900" min="0" />
+                <span class="form-error" id="err-precio"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="field-categoria">Categoría *</label>
+                <select id="field-categoria" class="form-select">
+                  <option value="">Seleccioná una categoría</option>
+                  <option value="arriba">Partes de arriba</option>
+                  <option value="abajo">Partes de abajo</option>
+                  <option value="otros">Otros</option>
+                </select>
+                <span class="form-error" id="err-categoria"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="field-stock">Stock</label>
+                <input type="number" id="field-stock" class="form-input" placeholder="Ej: 10" min="0" value="0" />
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="field-imagen">Archivo de imagen</label>
+
+                <input type="text" id="field-imagen" placeholder="URL (opcional)">
+                <input type="file" id="file-image">
+
+                <div class="img-preview-wrap" id="img-preview-wrap">
+                  <img src="" alt="Preview" class="img-preview" id="img-preview" />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="btn-submit">Crear Producto</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ── SECCIÓN: Lista de productos ── -->
+        <section id="section-productos" style="display:none;">
+          <div class="table-panel">
+            <div class="table-header">
+              <span class="table-title">Todos los productos</span>
+              <input type="text" class="table-search" id="table-search" placeholder="Buscar..." />
+            </div>
+            <div id="full-table-container"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="admin-toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
