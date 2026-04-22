@@ -8,6 +8,9 @@ const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
+const multer = require("multer");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const cloudinary = require("cloudinary").v2;
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,6 +24,14 @@ app.use(express.json()); // Parsea JSON en el body
 app.use(express.static(__dirname)); // Sirve archivos estáticos (HTML, CSS, JS)
 
 // ─── Helpers ─────────────────────────────────
+
+// Configuración de Cloudinary
+
+cloudinary.config({
+  cloud_name: "Root",
+  api_key: "122482285779317",
+  api_secret: "LdbZU04hzn5fIiSfyUH0zfhMan4"
+});
 
 // Leer todos los datos del archivo db.json
 function leerDB() {
@@ -53,6 +64,15 @@ function generarId(productos) {
 
 // ─── Rutas API ───────────────────────────────
 
+// Configuración de almacenamiento para multer y Cloudinary
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: "tienda",
+    allowed_formats: ["jpg", "png", "webp"]
+  }
+});
+const upload = multer({ storage });
 // GET /productos — Traer todos los productos
 app.get("/productos", (req, res) => {
   const db = leerDB();
@@ -150,28 +170,17 @@ app.delete("/productos/:id", (req, res) => {
 });
 
 
-const multer = require("multer");
-
 // Configuración de almacenamiento
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-  filename: (req, file, cb) => {
-    const uniqueName = Date.now() + path.extname(file.originalname);
-    cb(null, uniqueName);
-  }
-});
 
-const upload = multer({ storage });
-
-// Servir carpeta uploads
-app.use("/uploads", express.static("uploads"));
 
 // Ruta para subir imagen
 app.post("/upload", upload.single("imagen"), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: "No se subió imagen" });
+  }
+
   res.json({
-    url: `http://localhost:3000/uploads/${req.file.filename}`
+    url: req.file.path
   });
 });
 
